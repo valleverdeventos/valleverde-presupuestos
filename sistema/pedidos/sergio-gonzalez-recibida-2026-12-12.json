@@ -1,0 +1,39 @@
+{
+  "slug": "sergio-gonzalez-recibida-2026-12-12",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/sergio-gonzalez-recibida-2026-12-12/",
+  "conversationId": "6b0b1827a8285948f541d45a",
+  "mensaje_cliente": "Hola Sergio! Acá va la propuesta para tu evento con las fechas posibles que charlamos, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/sergio-gonzalez-recibida-2026-12-12/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      2800360
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      4249680
+    ],
+    [
+      "Opción B — Finger Food",
+      4646760
+    ]
+  ],
+  "avisos": [
+    "El cliente no dijo si quiere catering: van las opciones A y B."
+  ],
+  "pedido": {
+    "bebida_mesa": false,
+    "catering": "no_dice",
+    "cliente": "Sergio Gonzalez",
+    "con_barra": true,
+    "conversationId": "6b0b1827a8285948f541d45a",
+    "fecha": "2026-12-12",
+    "fechas_extra": [
+      "2026-12-18"
+    ],
+    "horario": "21:00 a 03:00",
+    "invitados": 40,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "recibida"
+  }
+}
