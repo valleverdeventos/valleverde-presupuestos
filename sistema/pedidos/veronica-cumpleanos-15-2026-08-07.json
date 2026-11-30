@@ -1,0 +1,36 @@
+{
+  "slug": "veronica-cumpleanos-15-2026-08-07",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/veronica-cumpleanos-15-2026-08-07/",
+  "conversationId": "6b0cda6e9a1433490b9161d1",
+  "mensaje_cliente": "Hola Verónica! Acá va la propuesta para tu evento del 07/08, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/veronica-cumpleanos-15-2026-08-07/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      3578010
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      6583470
+    ],
+    [
+      "Opción B — Finger Food",
+      7049790
+    ]
+  ],
+  "avisos": [],
+  "pedido": {
+    "adolescentes": 30,
+    "adultos": 30,
+    "bebida_mesa": true,
+    "catering": "si",
+    "cliente": "Verónica",
+    "con_barra": true,
+    "conversationId": "6b0cda6e9a1433490b9161d1",
+    "fecha": "2026-08-07",
+    "fechas_extra": [],
+    "invitados": 60,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumple_15"
+  }
+}
