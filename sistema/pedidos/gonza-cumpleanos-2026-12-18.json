@@ -1,0 +1,36 @@
+{
+  "slug": "gonza-cumpleanos-2026-12-18",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/gonza-cumpleanos-2026-12-18/",
+  "conversationId": "6b0dad7217d120a486dacbf6",
+  "mensaje_cliente": "Hola Gonza! Acá va la propuesta para tu evento del 18/12, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/gonza-cumpleanos-2026-12-18/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      2478270
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      3601140
+    ],
+    [
+      "Opción B — Finger Food",
+      3900180
+    ]
+  ],
+  "avisos": [
+    "El cliente no dijo si quiere catering: van las opciones A y B."
+  ],
+  "pedido": {
+    "bebida_mesa": false,
+    "catering": "no_dice",
+    "cliente": "Gonza",
+    "con_barra": true,
+    "conversationId": "6b0dad7217d120a486dacbf6",
+    "fecha": "2026-12-18",
+    "fechas_extra": [],
+    "invitados": 30,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumpleanos"
+  }
+}
