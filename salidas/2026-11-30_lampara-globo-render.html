@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lámpara Globo 22</title>
+<style>
+  :root{--bg:#0b0303;--fg:#f3e6e6;--btn:#2a0b0b}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;overflow:hidden}
+  #ui{position:fixed;top:16px;left:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+  button{background:var(--btn);color:var(--fg);border:1px solid #6a2a2a;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+  button.on{background:#b3261e;border-color:#b3261e}
+  #ficha{position:fixed;bottom:16px;left:16px;right:16px;max-width:420px;background:rgba(0,0,0,.55);padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;z-index:2}
+  body.tec{--bg:#eceae6;--fg:#222;--btn:#fff}
+  body.tec #ficha{background:rgba(255,255,255,.85)}
+  body.tec button{border-color:#bbb}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="ui">
+  <button id="bA" class="on">Ambiente</button>
+  <button id="bT">Despiece</button>
+</div>
+<div id="ficha">
+  <b>Lámpara globo opalina</b><br>
+  Diámetro: 22 cm · Alto: 15,8 cm · Superficie lisa mate<br>
+  4 piezas: 2 mitades (sin soportes) + tapa inferior + tapa superior con portalámpara E27<br>
+  Material: PLA blanco mate o natural, capa 0,12 mm<br>
+  Foco: LED rojo o naranja
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const RA = 11, RC = 7.9, ZC = 6.62;   // radio, media altura, altura del corte de tapas (cm)
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.setSize(innerWidth, innerHeight);
+R.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(R.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 1, 2000);
+const ctr = new OrbitControls(cam, R.domElement);
+ctr.enableDamping = true;
+
+function tramo(z0, z1, hueco) {
+  const pts = [], n = 120;
+  if (hueco) pts.push(new THREE.Vector2(hueco, z0));
+  for (let i = 0; i <= n; i++) {
+    const z = z0 + (z1 - z0) * i / n;
+    pts.push(new THREE.Vector2(RA * Math.sqrt(Math.max(0, 1 - (z / RC) ** 2)), z));
+  }
+  return new THREE.LatheGeometry(pts, 128);
+}
+const matA = new THREE.MeshStandardMaterial({ color: 0xff6a4a, emissive: 0xff2a10, emissiveIntensity: 0.9, roughness: 0.95, side: THREE.DoubleSide });
+const matT = new THREE.MeshStandardMaterial({ color: 0xf5f2ec, roughness: 0.85, side: THREE.DoubleSide });
+const matC = new THREE.MeshStandardMaterial({ color: 0xd9d4ca, roughness: 0.85, side: THREE.DoubleSide });
+const piezas = [
+  { g: tramo(0, ZC), off: 6 },                // mitad superior
+  { g: tramo(-ZC, 0), off: -6 },              // mitad inferior
+  { g: tramo(-RC + 0.001, -ZC), off: -14, tapa: 1 },   // tapa inferior
+  { g: tramo(ZC, RC - 0.001, 2.0), off: 14, tapa: 1 }  // tapa superior con agujero E27
+];
+const shades = [];
+function lampara(x, y, conPiezas) {
+  const grp = new THREE.Group();
+  for (const p of piezas) {
+    const m = new THREE.Mesh(p.g, matA); m.userData = p; grp.add(m); if (conPiezas) shades.push(m);
+  }
+  const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 150, 8), new THREE.MeshStandardMaterial({ color: 0x111111 }));
+  cable.position.y = RC + 75; grp.add(cable);
+  grp.position.set(x, y, 0); scene.add(grp);
+  const l = new THREE.PointLight(0xff3a1e, 25000, 0, 2); l.position.set(x, y, 0); scene.add(l);
+  return { grp, l };
+}
+const main = lampara(0, 120, true);
+const extras = [lampara(-70, 128, false), lampara(70, 112, false)];
+const bulb = main.l;
+
+const amb = new THREE.Group();
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: 0x3a1410, roughness: 0.6 }));
+floor.rotation.x = -Math.PI / 2; amb.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(800, 400), new THREE.MeshStandardMaterial({ color: 0x2a0c0a, roughness: 1 }));
+wall.position.set(0, 200, -120); amb.add(wall);
+const barra = new THREE.Mesh(new THREE.BoxGeometry(260, 100, 50), new THREE.MeshStandardMaterial({ color: 0x5a5a60, metalness: 0.7, roughness: 0.35 }));
+barra.position.set(0, 50, -40); amb.add(barra);
+scene.add(amb);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 0);
+scene.add(hemi);
+
+function etiqueta(txt) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 64;
+  const g = c.getContext('2d'); g.font = 'bold 36px system-ui'; g.fillStyle = '#b3261e'; g.textAlign = 'center'; g.fillText(txt, 256, 44);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  s.scale.set(24, 3, 1); return s;
+}
+const tec = new THREE.Group();
+[['Tapa superior + E27', 22], ['Mitad superior', 10], ['Mitad inferior', -10], ['Tapa inferior', -22]].forEach(([t, y]) => {
+  const e = etiqueta(t); e.position.set(26, 120 + y, 0); tec.add(e);
+});
+const d1 = etiqueta('Ø 22 cm'); d1.position.set(0, 120 - 30, 12); tec.add(d1);
+scene.add(tec);
+function modo(m) {
+  const t = m === 'tec';
+  document.body.classList.toggle('tec', t);
+  bA.classList.toggle('on', !t); bT.classList.toggle('on', t);
+  for (const sh of shades) { sh.material = t ? (sh.userData.tapa ? matC : matT) : matA; sh.position.y = t ? sh.userData.off : 0; }
+  amb.visible = !t; tec.visible = t;
+  extras.forEach(e => { e.grp.visible = !t; e.l.visible = !t; }); bulb.visible = !t;
+  hemi.intensity = t ? 2.2 : 0.7; hemi.color.set(t ? 0xffffff : 0xff6a50); hemi.groundColor.set(t ? 0x888888 : 0x300808);
+  scene.background = new THREE.Color(t ? 0xeceae6 : 0x0b0303);
+  scene.fog = t ? null : new THREE.Fog(0x0b0303, 250, 600);
+  R.toneMappingExposure = t ? 1 : 1.1;
+  if (t) cam.position.set(25, 135, 120); else cam.position.set(0, 100, 230);
+  ctr.target.set(t ? 12 : 0, t ? 120 : 110, 0); ctr.update();
+}
+bA.onclick = () => modo('amb'); bT.onclick = () => modo('tec');
+modo(location.hash === '#tecnica' ? 'tec' : 'amb');
+
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); });
+(function loop() { ctr.update(); R.render(scene, cam); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>
