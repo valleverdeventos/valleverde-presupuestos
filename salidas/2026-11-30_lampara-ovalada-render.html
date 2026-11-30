@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lámpara Ovalada 35x22</title>
+<style>
+  :root{--bg:#0b0303;--fg:#f3e6e6;--btn:#2a0b0b}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;overflow:hidden}
+  #ui{position:fixed;top:16px;left:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+  button{background:var(--btn);color:var(--fg);border:1px solid #6a2a2a;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+  button.on{background:#b3261e;border-color:#b3261e}
+  #ficha{position:fixed;bottom:16px;left:16px;right:16px;max-width:420px;background:rgba(0,0,0,.55);padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;z-index:2}
+  body.tec{--bg:#eceae6;--fg:#222;--btn:#fff}
+  body.tec #ficha{background:rgba(255,255,255,.85)}
+  body.tec button{border-color:#bbb}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="ui">
+  <button id="bA" class="on">Ambiente</button>
+  <button id="bT">Vista técnica</button>
+</div>
+<div id="ficha">
+  <b>Lámpara ovalada tipo farol</b><br>
+  Planta: 35 x 22 cm · Alto: 15 cm<br>
+  Nervaduras horizontales cada 1,2 cm<br>
+  Boca superior: 8 x 5 cm (portalámpara E27 + cable)<br>
+  Boca inferior: 10,5 x 6,6 cm (cambio de foco)<br>
+  Material: PLA o PETG blanco translúcido, pared simple 0,8 mm
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const A = 17.5, B = 11, H = 7.5;          // semiejes en cm, media altura
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.setSize(innerWidth, innerHeight);
+R.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(R.domElement);
+
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 1, 2000);
+const ctr = new OrbitControls(cam, R.domElement);
+ctr.enableDamping = true;
+
+// Perfil de la pantalla (radio unitario, luego se estira a 35x22)
+function perfil() {
+  const pts = [], n = 260;
+  for (let i = 0; i <= n; i++) {
+    const y = -H + (2 * H * i) / n;
+    let r = Math.pow(1 - Math.pow(Math.abs(y / H), 2.4), 0.5);
+    r = Math.max(r, y > 0 ? 0.23 : 0.30);
+    const rib = 1 + 0.018 * Math.pow(Math.abs(Math.cos(Math.PI * y / 1.2)), 3);
+    pts.push(new THREE.Vector2(r * rib, y));
+  }
+  return pts;
+}
+const geo = new THREE.LatheGeometry(perfil(), 160);
+geo.scale(A, 1, B);
+geo.computeVertexNormals();
+
+const lamp = new THREE.Group();
+const matA = new THREE.MeshStandardMaterial({ color: 0xff5a40, emissive: 0xff2a14, emissiveIntensity: 0.55, roughness: 0.9, side: THREE.DoubleSide });
+const matT = new THREE.MeshStandardMaterial({ color: 0xf7f4ee, roughness: 0.75, side: THREE.DoubleSide });
+const shade = new THREE.Mesh(geo, matA);
+lamp.add(shade);
+
+// Aro superior que sostiene el portalámpara
+const aro = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 8, 80), new THREE.MeshStandardMaterial({ color: 0x222222 }));
+aro.rotation.x = Math.PI / 2; aro.scale.set(A * 0.23, B * 0.23, 1); aro.position.y = H;
+lamp.add(aro);
+const socket = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 5, 24), new THREE.MeshStandardMaterial({ color: 0x1a1a1a }));
+socket.position.y = H - 1.5; lamp.add(socket);
+const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 120, 8), new THREE.MeshStandardMaterial({ color: 0x111111 }));
+cable.position.y = H + 60; lamp.add(cable);
+lamp.position.y = 120;
+scene.add(lamp);
+
+// Luz interna
+const bulb = new THREE.PointLight(0xff3a1e, 60000, 0, 2);
+bulb.position.y = 120; scene.add(bulb);
+
+// Ambiente: piso, pared y cama baja
+const amb = new THREE.Group();
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: 0x3a1410, roughness: 0.6 }));
+floor.rotation.x = -Math.PI / 2; amb.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(800, 400), new THREE.MeshStandardMaterial({ color: 0x1a0606 }));
+wall.position.set(0, 200, -180); amb.add(wall);
+const bed = new THREE.Mesh(new THREE.BoxGeometry(200, 22, 180), new THREE.MeshStandardMaterial({ color: 0x5a1a14, roughness: 1 }));
+bed.position.set(0, 11, 30); amb.add(bed);
+// luces de la ciudad en la pared
+const dots = new THREE.Group();
+for (let i = 0; i < 260; i++) {
+  const d = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.6), new THREE.MeshBasicMaterial({ color: Math.random() < .8 ? 0xffd9a0 : 0xff8a60 }));
+  d.position.set(-300 + Math.random() * 600, 30 + Math.random() * 170, -179); dots.add(d);
+}
+amb.add(dots);
+scene.add(amb);
+const hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 0);
+scene.add(hemi);
+
+// Cotas para la vista técnica
+function etiqueta(txt) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d'); g.font = 'bold 40px system-ui'; g.fillStyle = '#b3261e'; g.textAlign = 'center'; g.fillText(txt, 128, 46);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  s.scale.set(16, 4, 1); return s;
+}
+function cota(p1, p2, txt, off) {
+  const g = new THREE.Group();
+  const m = new THREE.LineBasicMaterial({ color: 0xb3261e });
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, p2]), m));
+  const e = etiqueta(txt); e.position.copy(p1.clone().add(p2).multiplyScalar(.5).add(off)); g.add(e);
+  return g;
+}
+const tec = new THREE.Group();
+tec.add(cota(new THREE.Vector3(-A, 120 - H - 3, B + 4), new THREE.Vector3(A, 120 - H - 3, B + 4), '35 cm', new THREE.Vector3(0, -3, 0)));
+tec.add(cota(new THREE.Vector3(A + 4, 120 - H - 3, -B), new THREE.Vector3(A + 4, 120 - H - 3, B), '22 cm', new THREE.Vector3(7, -3, 0)));
+tec.add(cota(new THREE.Vector3(-A - 4, 120 - H, B), new THREE.Vector3(-A - 4, 120 + H, B), '15 cm', new THREE.Vector3(-8, 0, 0)));
+scene.add(tec);
+
+function modo(m) {
+  const t = m === 'tec';
+  document.body.classList.toggle('tec', t);
+  bA.classList.toggle('on', !t); bT.classList.toggle('on', t);
+  shade.material = t ? matT : matA;
+  amb.visible = !t; tec.visible = t; bulb.visible = !t;
+  hemi.intensity = t ? 2.2 : 0.9; hemi.color.set(t ? 0xffffff : 0xff6a50); hemi.groundColor.set(t ? 0x888888 : 0x300808);
+  scene.background = new THREE.Color(t ? 0xeceae6 : 0x0b0303);
+  scene.fog = t ? null : new THREE.Fog(0x0b0303, 250, 600);
+  R.toneMappingExposure = t ? 1 : 1.1;
+  if (t) { cam.position.set(70, 165, 105); } else { cam.position.set(70, 100, 170); }
+  ctr.target.set(0, t ? 116 : 85, 0); ctr.update();
+}
+bA.onclick = () => modo('amb'); bT.onclick = () => modo('tec');
+modo(location.hash === '#tecnica' ? 'tec' : 'amb');
+
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); });
+(function loop() { ctr.update(); R.render(scene, cam); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>
