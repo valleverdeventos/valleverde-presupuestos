@@ -1,11 +1,13 @@
-# HANDOFF: Lámpara trompo impresa en 3D + capuchón para caño de 20 mm
+# 🟠 HANDOFF: Lámpara trompo impresa en 3D + capuchón para caño de 20 mm
 
-## 1. Qué estamos haciendo
+
+Referencias: 🟢 terminado · 🟠 pendiente
+## 🟢 1. Qué estamos haciendo
 Diseño de una lámpara colgante para imprimir en 3D. Está inspirada en un farol de papel de arroz con forma de plato, del estilo Akari de Isamu Noguchi. La lámpara ya está **impresa y funciona**, y el portalámpara entró perfecto.
 
 **Tarea pendiente:** diseñar un **capuchón** que fije la lámpara a un **caño rígido negro de 20 mm** (caño de instalación externa), para que la lámpara no gire con las corrientes de aire. La lámpara es ovalada y cuando gira se nota.
 
-## 2. Cómo trabajar con el usuario (obligatorio)
+## 🟢 2. Cómo trabajar con el usuario (obligatorio)
 - Escribir en castellano y tratarlo de vos. Usa voseo argentino.
 - Respuestas cortas, directas y con estructura: tablas, listas y pasos.
 - Decir lo importante primero. Cerrar con un próximo paso concreto.
@@ -17,14 +19,14 @@ Diseño de una lámpara colgante para imprimir en 3D. Está inspirada en un faro
 - Le preocupa el consumo de tokens: no iterar de más.
 - Nombres de archivo: AAAA-MM-DD_nombre-descriptivo.extensión
 
-## 3. Impresora y material
+## 🟢 3. Impresora y material
 - **Creality Ender 3 Pro modificada.** Volumen útil: **X 380 mm, Y 220 mm, Z 250 mm**.
 - **Boquilla de 0,6 mm.**
 - **Material: PETG** blanco translúcido u opal. No usar PETG natural o transparente, porque deja ver el foco.
 - Hotend original con tubo de teflón: no pasar de 240 °C.
 - Sin soportes siempre que se pueda. Inclinación máxima usada: **55°** desde la vertical.
 
-## 4. La lámpara impresa (estado actual, aprobado)
+## 🟢 4. La lámpara impresa (estado actual, aprobado)
 **Archivo:** `2026-12-01_lampara-trompo-1pieza-final.stl`
 
 | Dato | Valor |
@@ -50,7 +52,7 @@ Diseño de una lámpara colgante para imprimir en 3D. Está inspirada en un faro
 
 **Espacio dentro del cuello (lado de adentro):** como mínimo 126,6 x 76,6 mm.
 
-## 5. Configuración del slicer que funcionó (PETG, boquilla 0,6)
+## 🟢 5. Configuración del slicer que funcionó (PETG, boquilla 0,6)
 | Parámetro | Valor |
 |---|---|
 | Modo jarrón | Desactivado |
@@ -66,13 +68,13 @@ Diseño de una lámpara colgante para imprimir en 3D. Está inspirada en un faro
 | Costura | Alineada hacia atrás |
 | Soportes | No |
 
-## 6. Portalámpara (comprado y probado)
+## 🟢 6. Portalámpara (comprado y probado)
 - E27 de plástico, **rosca exterior de 40,0 mm** (medida real: 39,999 mm).
 - Trae **2 aros**, de unos 50 mm de diámetro exterior. Uno va arriba de la tapa y otro abajo, y la tapa queda apretada entre los dos.
 - Cuerpo de unos 40 mm de diámetro y 60 mm de alto.
 - Referencia: https://articulo.mercadolibre.com.ar/MLA-869476147-portalampara-plastico-e27-con-rosca-exterior-_JM
 
-## 7. TAREA PENDIENTE: el capuchón
+## 🟠 7. TAREA PENDIENTE: el capuchón
 ### Problema
 Si la lámpara cuelga solo del cable, gira con el aire. El usuario la quiere colgar de un **caño rígido negro de 20 mm** con el cable por dentro.
 
@@ -101,7 +103,7 @@ Si la lámpara cuelga solo del cable, gira con el aire. El usuario la quiere col
 3. **¿Le sirven los 2 tornillos M4 con tuerca?** La otra opción es pegar con epoxi, pero no se desarma.
 4. **Color del capuchón**: negro, como el caño, o blanco, como la lámpara.
 
-### Después del capuchón
+### 🟠 Después del capuchón
 - **Pieza de techo (florón):** el caño también tiene que quedar fijo arriba, sin girar. Hace falta una pieza con el mismo cuello para el caño y agujeros para atornillar al techo.
 
 ### Pasos sugeridos para el nuevo chat
@@ -111,13 +113,13 @@ Si la lámpara cuelga solo del cable, gira con el aire. El usuario la quiere col
 4. Entregar el STL como adjunto y la configuración del slicer.
 5. Ofrecer la pieza de techo.
 
-## 8. Archivos y repositorio
+## 🟢 8. Archivos y repositorio
 - Repositorio GitHub `valleverdeventos/valleverde-presupuestos`, rama `claude/busy-wright-q7ywi4`, carpeta `salidas/`.
 - STL final: `salidas/2026-12-01_lampara-trompo-1pieza-final.stl`
 - Generadores: `salidas/2026-11-30_lampara-trompo-v3-generador.py` (cuerpo) y `salidas/2026-12-01_lampara-trompo-final-generador.py` (tapa + agujero).
 - El código completo va abajo, por si el nuevo chat no tiene acceso al repositorio.
 
-## 9. Código de la lámpara (Python: numpy, trimesh, manifold3d)
+## 🟢 9. Código de la lámpara (Python: numpy, trimesh, manifold3d)
 ### 9.1 Cuerpo (genera la v3)
 ```python
 import numpy as np, trimesh
