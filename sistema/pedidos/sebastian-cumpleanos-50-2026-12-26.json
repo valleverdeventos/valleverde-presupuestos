@@ -2,34 +2,34 @@
   "slug": "sebastian-cumpleanos-50-2026-12-26",
   "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/sebastian-cumpleanos-50-2026-12-26/",
   "conversationId": "6b10a5016cfeff4cb8ce360f",
-  "mensaje_cliente": "Hola Sebastián! Acá va la propuesta para tu evento del 26/12, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/sebastian-cumpleanos-50-2026-12-26/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "mensaje_cliente": "Hola Sebastián! Acá va la propuesta para tu evento del 26/12, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/sebastian-cumpleanos-50-2026-12-26/\n\nAhí tenés el detalle de servicios, valores y condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
   "totales": [
     [
-      "Opción Base — Salón + Barra",
+      "Total",
       3037005
-    ],
-    [
-      "Opción A — Degustación de Pizzas",
-      4667490
-    ],
-    [
-      "Opción B — Finger Food",
-      5114205
     ]
   ],
   "avisos": [
-    "El cliente no dijo si quiere catering: van las opciones A y B."
+    "Barra de tragos (con alcohol): precio a mano $27.169 (tabla $27.169).",
+    "Salón (incluye personal completo, DJ y música de ambiente): precio a mano $40.320 (tabla $40.320)."
   ],
   "pedido": {
     "bebida_mesa": false,
-    "catering": "no_dice",
+    "catering": "no",
     "cliente": "Sebastián",
-    "con_barra": false,
+    "con_barra": true,
     "conversationId": "6b10a5016cfeff4cb8ce360f",
     "edad": 50,
     "fecha": "2026-12-26",
     "fechas_extra": [],
     "invitados": 45,
+    "precios": {
+      "barra": 27169,
+      "finger": 29669,
+      "pizza": 19742,
+      "postres": 16491,
+      "salon": 40320
+    },
     "sin_alcohol": 0,
     "sin_barra": false,
     "tipo": "cumpleanos"
