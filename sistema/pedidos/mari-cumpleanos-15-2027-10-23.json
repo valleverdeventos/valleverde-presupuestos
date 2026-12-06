@@ -1,0 +1,39 @@
+{
+  "slug": "mari-cumpleanos-15-2027-10-23",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/mari-cumpleanos-15-2027-10-23/",
+  "conversationId": "6ab93eb71fb754f645cee237",
+  "mensaje_cliente": "Hola Mari! Acá va la propuesta para tu evento del 23/10, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/mari-cumpleanos-15-2027-10-23/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      4045390
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      6559510
+    ],
+    [
+      "Opción B — Finger Food",
+      7037260
+    ]
+  ],
+  "avisos": [
+    "El cliente no dijo si quiere catering: van las opciones A y B."
+  ],
+  "pedido": {
+    "adolescentes": 40,
+    "adultos": 30,
+    "bebida_mesa": false,
+    "catering": "no_dice",
+    "cliente": "Mari",
+    "con_barra": false,
+    "conversationId": "6ab93eb71fb754f645cee237",
+    "edad": 15,
+    "fecha": "2027-10-23",
+    "fechas_extra": [],
+    "invitados": 70,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumple_15"
+  }
+}
