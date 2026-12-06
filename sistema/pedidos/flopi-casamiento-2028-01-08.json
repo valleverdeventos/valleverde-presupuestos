@@ -1,0 +1,31 @@
+{
+  "slug": "flopi-casamiento-2028-01-08",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/flopi-casamiento-2028-01-08/",
+  "conversationId": "6b15e832798f6175338ff460",
+  "mensaje_cliente": "Hola Flopi! Acá va la propuesta para tu evento con las fechas posibles que charlamos, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/flopi-casamiento-2028-01-08/\n\nAhí tenés el detalle de servicios, valores y condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Total",
+      7191480
+    ]
+  ],
+  "avisos": [
+    "Más de 90 invitados: los unitarios salen de la escala 90."
+  ],
+  "pedido": {
+    "bebida_mesa": false,
+    "catering": "no",
+    "cliente": "Flopi",
+    "con_barra": true,
+    "conversationId": "6b15e832798f6175338ff460",
+    "fecha": "2028-01-08",
+    "fechas_extra": [
+      "2028-01-15",
+      "2028-03-04"
+    ],
+    "invitados": 120,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "casamiento"
+  }
+}
