@@ -1,0 +1,39 @@
+{
+  "slug": "vero-cumpleanos-15-2027-07-03-v2",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/vero-cumpleanos-15-2027-07-03-v2/",
+  "conversationId": "6b16f3a836b767f6cc4c9078",
+  "mensaje_cliente": "Hola Vero! Acá va la propuesta para tu evento con las fechas posibles que charlamos, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/vero-cumpleanos-15-2027-07-03-v2/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      4528325
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      8535605
+    ],
+    [
+      "Opción B — Finger Food",
+      9081605
+    ]
+  ],
+  "avisos": [],
+  "pedido": {
+    "adolescentes": 45,
+    "adultos": 35,
+    "bebida_mesa": true,
+    "catering": "si",
+    "cliente": "Vero",
+    "con_barra": true,
+    "conversationId": "6b16f3a836b767f6cc4c9078",
+    "edad": 15,
+    "fecha": "2027-07-03",
+    "fechas_extra": [
+      "2027-07-09"
+    ],
+    "invitados": 80,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumple_15"
+  }
+}
