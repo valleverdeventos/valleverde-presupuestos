@@ -1,0 +1,37 @@
+{
+  "slug": "mauro-cumpleanos-15-2027-08-07",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/mauro-cumpleanos-15-2027-08-07/",
+  "conversationId": "6b1abe69096c2f049d3d8be1",
+  "mensaje_cliente": "Hola Mauro! Acá va la propuesta para tu evento del 07/08, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/mauro-cumpleanos-15-2027-08-07/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      3044675
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      4840475
+    ],
+    [
+      "Opción B — Finger Food",
+      5290875
+    ]
+  ],
+  "avisos": [],
+  "pedido": {
+    "adolescentes": 25,
+    "adultos": 25,
+    "bebida_mesa": false,
+    "catering": "si",
+    "cliente": "Mauro",
+    "con_barra": true,
+    "conversationId": "6b1abe69096c2f049d3d8be1",
+    "edad": 15,
+    "fecha": "2027-08-07",
+    "fechas_extra": [],
+    "invitados": 50,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumple_15"
+  }
+}
