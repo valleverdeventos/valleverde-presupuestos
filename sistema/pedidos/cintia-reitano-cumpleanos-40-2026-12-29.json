@@ -1,0 +1,37 @@
+{
+  "slug": "cintia-reitano-cumpleanos-40-2026-12-29",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/cintia-reitano-cumpleanos-40-2026-12-29/",
+  "conversationId": "6b204466306223b8d2e2fe16",
+  "mensaje_cliente": "Hola Cintia! Acá va la propuesta para tu evento del 29/12, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/cintia-reitano-cumpleanos-40-2026-12-29/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      2800360
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      4249680
+    ],
+    [
+      "Opción B — Finger Food",
+      4646760
+    ]
+  ],
+  "avisos": [
+    "El cliente no dijo si quiere catering: van las opciones A y B."
+  ],
+  "pedido": {
+    "bebida_mesa": false,
+    "catering": "no_dice",
+    "cliente": "Cintia Reitano",
+    "con_barra": true,
+    "conversationId": "6b204466306223b8d2e2fe16",
+    "edad": 40,
+    "fecha": "2026-12-29",
+    "fechas_extra": [],
+    "invitados": 40,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumpleanos"
+  }
+}
