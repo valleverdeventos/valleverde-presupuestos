@@ -1,0 +1,28 @@
+{
+  "slug": "facuu-cumpleanos-2026-12-18",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/facuu-cumpleanos-2026-12-18/",
+  "conversationId": "6b211e84356cda49c2b1e6a2",
+  "mensaje_cliente": "Hola Facuu! Acá va la propuesta para tu evento del 18/12, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/facuu-cumpleanos-2026-12-18/\n\nAhí tenés el detalle de servicios, valores y condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Total",
+      6891835
+    ]
+  ],
+  "avisos": [
+    "Más de 90 invitados: los unitarios salen de la escala 90."
+  ],
+  "pedido": {
+    "bebida_mesa": false,
+    "catering": "no",
+    "cliente": "facuu",
+    "con_barra": true,
+    "conversationId": "6b211e84356cda49c2b1e6a2",
+    "fecha": "2026-12-18",
+    "fechas_extra": [],
+    "invitados": 115,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumpleanos"
+  }
+}
