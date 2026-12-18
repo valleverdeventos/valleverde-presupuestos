@@ -10,18 +10,23 @@
     ],
     [
       "Opción A — Degustación de Pizzas",
-      11002000
+      9584500
     ],
     [
       "Opción B — Finger Food",
-      11684500
+      10267000
     ]
   ],
   "avisos": [
-    "Más de 90 invitados: los unitarios salen de la escala 90."
+    "Más de 90 invitados: los unitarios salen de la escala 90.",
+    "Barra de tragos (con alcohol): precio a mano $27.169 (tabla $27.169).",
+    "Finger Food: precio a mano $26.250 (tabla $26.250).",
+    "Degustación de Pizzas: precio a mano $19.425 (tabla $19.425).",
+    "Mesa de Postres: precio a mano $16.491 (tabla $16.491).",
+    "Salón (incluye personal completo, DJ y música de ambiente): precio a mano $32.760 (tabla $32.760)."
   ],
   "pedido": {
-    "bebida_mesa": true,
+    "bebida_mesa": false,
     "catering": "si",
     "cliente": "Candela",
     "con_barra": false,
@@ -30,6 +35,14 @@
     "fecha": "2027-04-10",
     "fechas_extra": [],
     "invitados": 100,
+    "precios": {
+      "barra": 27169,
+      "bebida": 14175,
+      "finger": 26250,
+      "pizza": 19425,
+      "postres": 16491,
+      "salon": 32760
+    },
     "sin_alcohol": 0,
     "sin_barra": false,
     "tipo": "cumpleanos"
