@@ -1,0 +1,37 @@
+{
+  "slug": "candela-cumpleanos-30-2027-04-10",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/candela-cumpleanos-30-2027-04-10/",
+  "conversationId": "6b252231a3084a494ba01f11",
+  "mensaje_cliente": "Hola Candela! Acá va la propuesta para tu evento del 10/04, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/candela-cumpleanos-30-2027-04-10/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      5992900
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      11002000
+    ],
+    [
+      "Opción B — Finger Food",
+      11684500
+    ]
+  ],
+  "avisos": [
+    "Más de 90 invitados: los unitarios salen de la escala 90."
+  ],
+  "pedido": {
+    "bebida_mesa": true,
+    "catering": "si",
+    "cliente": "Candela",
+    "con_barra": false,
+    "conversationId": "6b252231a3084a494ba01f11",
+    "edad": 30,
+    "fecha": "2027-04-10",
+    "fechas_extra": [],
+    "invitados": 100,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "tipo": "cumpleanos"
+  }
+}
