@@ -32,7 +32,11 @@ Formato del pedido (todo lo que no es obligatorio puede faltar o venir null):
   "ninos": 0,                      menores de 12, en cualquier evento
   "sin_alcohol": 30,               opcional: adultos con barra sin alcohol (precio barra teen)
   "sin_barra": false,              opcional: true = sale sin barra de tragos (excepción de Gian)
+  "sin_barra_teen": false,         opcional, cumple de 15: true = los adolescentes van sin barra
+                                   (solo barra de adultos, decisión de Gian; Mauro, 20/12/2026)
   "catering": "si",                si | no | no_dice (no_dice = van las opciones)
+  "catering_elegido": ["finger"],  opcional: lo que eligió el cliente (finger, pizza, postres).
+                                   Vacío = van las opciones A y B con mesa de postres.
   "bebida_mesa": false,            true sólo si el cliente pide que la ponga el salón
   "precios": {"salon": 15000},     opcional: precio por persona fijado a mano por Gian,
                                    pisa la tabla (claves: salon, barra, barra_teen, ninos,
@@ -99,7 +103,10 @@ AVISO_CON_CATERING_SIN_BARRA = (
     "final se ajusta según los servicios que efectivamente se elijan. Ambas opciones incluyen "
     "mesa de postres."
 )
+# El cliente ya eligió qué catering quiere: una sola propuesta, sin opciones (Mauro, 20/12/2026).
+AVISO_A_MEDIDA = "Esta propuesta contempla los servicios elegidos para el evento."
 AVISO_SALON = "El servicio de salón incluye personal completo, DJ y música de ambiente."
+CATERING_CLAVES = ("finger", "pizza", "postres")
 
 # La recibida tuvo hasta el 01/11/2026 un paquete cerrado aparte (salón a $38.000, sólo
 # viernes, sin catering ni bebida). Lo sacó Gian porque le ataba las manos: ahora una
@@ -202,16 +209,18 @@ def armar_slug(p, tipo_slug, fecha_slug):
 
 
 def servicios_con_motor(tipo, adultos, adolescentes, ninos, catering, bebida, extra, sin_alcohol=0,
-                        sin_barra=False):
+                        sin_barra=False, elegido=(), sin_barra_teen=False):
     """Corre el motor y traduce sus ítems al formato de datos de render.py.
 
+    `elegido`: el catering que eligió el cliente; vacío = todo (para armar las opciones).
     Devuelve (servicios, índices por clave) con cantidades explícitas.
     """
     invitados = adultos + adolescentes + ninos
+    quiere = (lambda k: catering and (not elegido or k in elegido))
     r = calcular(
         invitados=invitados, adultos=adultos, adolescentes=adolescentes, ninos=ninos,
-        finger_food=catering, pizza=catering, mesa_postres=catering, bebida_mesa=bebida,
-        horas_extra=extra,
+        finger_food=quiere("finger"), pizza=quiere("pizza"), mesa_postres=quiere("postres"),
+        bebida_mesa=bebida, horas_extra=extra,
     )
     items = {i["servicio"]: i for i in r["items"]}
     quince = tipo == "cumple_15"
@@ -231,10 +240,14 @@ def servicios_con_motor(tipo, adultos, adolescentes, ninos, catering, bebida, ex
         pass   # excepción que decide Gian: ninguna barra (Flor, 06/10/2026)
     elif quince:
         agregar("barra", "Barra de tragos adultos (con alcohol)", barra, adultos - sin_alcohol)
-        if adolescentes or sin_alcohol:
-            nombre = ("Barra de tragos adolescentes (sin alcohol)" if not sin_alcohol
-                      else "Barra de tragos sin alcohol (adolescentes y adultos)")
-            agregar("barra_teen", nombre, teen, adolescentes + sin_alcohol)
+        teens = 0 if sin_barra_teen else adolescentes
+        if teens and not sin_alcohol:
+            agregar("barra_teen", "Barra de tragos adolescentes (sin alcohol)", teen, teens)
+        elif teens:
+            agregar("barra_teen", "Barra de tragos sin alcohol (adolescentes y adultos)", teen,
+                    teens + sin_alcohol)
+        elif sin_alcohol:
+            agregar("barra_teen", "Barra de tragos sin alcohol", teen, sin_alcohol)
     else:
         agregar("barra", "Barra de tragos (con alcohol)", barra, adultos - sin_alcohol)
         if sin_alcohol:
@@ -308,8 +321,14 @@ def armar_datos(p):
     sin_barra = bool(p.get("sin_barra"))
     if sin_barra:
         avisos.append("Sin barra de tragos, como pediste.")
+    sin_barra_teen = tipo == "cumple_15" and bool(p.get("sin_barra_teen")) and not sin_barra
+    if sin_barra_teen:
+        avisos.append("Adolescentes sin barra: solo barra de adultos, como pediste.")
+    elegido = [k for k in CATERING_CLAVES if k in (p.get("catering_elegido") or [])] if catering else []
+    if elegido:
+        avisos.append("Catering elegido: " + ", ".join(elegido) + ". Sale una sola propuesta, sin opciones.")
     servicios, idx = servicios_con_motor(tipo, adultos, adolescentes, ninos, catering, bebida, extra,
-                                         sin_alcohol, sin_barra)
+                                         sin_alcohol, sin_barra, elegido, sin_barra_teen)
     # Precios que Gian fija a mano desde el bot ("poné el salón a 15.000"): pisan la tabla.
     precios = dict(p.get("precios") or {})
     if tipo == "recibida" and precios.get("salon") == RECIBIDA_SALON_VIEJO:
@@ -329,7 +348,9 @@ def armar_datos(p):
 
     con_barra = "" if sin_barra else " + Barra"
     con_barra_lista = "" if sin_barra else ", Barra"
-    if catering:
+    if elegido:
+        datos["aviso"] = f"{AVISO_A_MEDIDA} {AVISO_SALON}"
+    elif catering:
         aviso = AVISO_CON_CATERING_SIN_BARRA if sin_barra else AVISO_CON_CATERING
         datos["aviso"] = f"{aviso} {AVISO_SALON}"
         adicionales = [idx["postres"]] + ([idx["bebida"]] if bebida else [])
