@@ -17,7 +17,15 @@
       5999625
     ]
   ],
-  "avisos": [],
+  "avisos": [
+    "Barra de tragos adultos (con alcohol): precio a mano $27.169 (tabla $27.169).",
+    "Barra de tragos adolescentes (sin alcohol): precio a mano $19.018 (tabla $19.018).",
+    "Bebida de Mesa: precio a mano $14.175 (tabla $14.175).",
+    "Finger Food: precio a mano $28.433 (tabla $28.433).",
+    "Degustación de Pizzas: precio a mano $19.425 (tabla $19.425).",
+    "Mesa de Postres: precio a mano $16.491 (tabla $16.491).",
+    "Salón (incluye personal completo, DJ y música de ambiente): precio a mano $37.800 (tabla $37.800)."
+  ],
   "pedido": {
     "adolescentes": 25,
     "adultos": 25,
@@ -30,6 +38,15 @@
     "fecha": "2027-08-07",
     "fechas_extra": [],
     "invitados": 50,
+    "precios": {
+      "barra": 27169,
+      "barra_teen": 19018,
+      "bebida": 14175,
+      "finger": 28433,
+      "pizza": 19425,
+      "postres": 16491,
+      "salon": 37800
+    },
     "sin_alcohol": 0,
     "sin_barra": false,
     "tipo": "cumple_15"
