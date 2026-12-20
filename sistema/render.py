@@ -206,6 +206,16 @@ def tarjeta(servicio, invitados):
       </div>"""
 
 
+SENA = 0.35
+
+
+def sena(total, sangria="      "):
+    # Pedido de Gian (20/12/2026): la seña del 35% va en pesos debajo de cada total,
+    # para que el cliente sepa cuánto transferir sin preguntar.
+    return (f'{sangria}<div class="sena"><span class="label">Seña 35% para reservar la fecha</span>'
+            f'<span class="valor">{pesos(round(total * SENA))}</span></div>')
+
+
 def bloque_precios(d):
     invitados = d["invitados"]
     servicios = d["servicios"]
@@ -223,12 +233,14 @@ def bloque_precios(d):
         <span class="label">Total (Salón + Barra de tragos)</span>
         <span class="valor">{pesos(total)}</span>
       </div>""")
+            partes.append(sena(total))
     elif not opciones:
         total = sum(total_de(s, invitados) for s in servicios)
         partes.append(f"""      <div class="total-final">
         <span class="label">Total</span>
         <span class="valor">{pesos(total)}</span>
       </div>""")
+        partes.append(sena(total))
     elif all(op.get("simple") for op in opciones):
         # Forma vieja: totales sueltos, uno debajo del otro, sin etiqueta.
         for op in opciones:
@@ -240,6 +252,7 @@ def bloque_precios(d):
         <span class="label">{op['label']}</span>
         {valor}{pesos(total)}</span>
       </div>""")
+            partes.append(sena(total))
     else:
         partes.append('      <div class="total-opciones">')
         for i, op in enumerate(opciones):
@@ -252,6 +265,7 @@ def bloque_precios(d):
             <span class="label">{op['label']}</span>
             <span class="valor">{pesos(total)}</span>
           </div>
+{sena(total, "          ")}
         </div>""")
         partes.append("      </div>")
 
