@@ -2,35 +2,28 @@
   "slug": "mauro-cumpleanos-15-2027-08-07-v4",
   "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/mauro-cumpleanos-15-2027-08-07-v4/",
   "conversationId": "6b1abe69096c2f049d3d8be1",
-  "mensaje_cliente": "Hola Mauro! Acá va la propuesta para tu evento del 07/08, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/mauro-cumpleanos-15-2027-08-07-v4/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "mensaje_cliente": "Hola Mauro! Acá va la propuesta para tu evento del 07/08, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/mauro-cumpleanos-15-2027-08-07-v4/\n\nAhí tenés el detalle de servicios, valores y condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
   "totales": [
     [
-      "Opción Base — Salón + Barra",
-      3044675
-    ],
-    [
-      "Opción A — Degustación de Pizzas",
-      5549225
-    ],
-    [
-      "Opción B — Finger Food",
-      5999625
+      "Total",
+      3990875
     ]
   ],
   "avisos": [
+    "Adolescentes sin barra: solo barra de adultos, como pediste.",
+    "Catering elegido: finger. Sale una sola propuesta, sin opciones.",
     "Barra de tragos adultos (con alcohol): precio a mano $27.169 (tabla $27.169).",
-    "Barra de tragos adolescentes (sin alcohol): precio a mano $19.018 (tabla $19.018).",
-    "Bebida de Mesa: precio a mano $14.175 (tabla $14.175).",
     "Finger Food: precio a mano $28.433 (tabla $28.433).",
-    "Degustación de Pizzas: precio a mano $19.425 (tabla $19.425).",
-    "Mesa de Postres: precio a mano $16.491 (tabla $16.491).",
     "Salón (incluye personal completo, DJ y música de ambiente): precio a mano $37.800 (tabla $37.800)."
   ],
   "pedido": {
     "adolescentes": 25,
     "adultos": 25,
-    "bebida_mesa": true,
+    "bebida_mesa": false,
     "catering": "si",
+    "catering_elegido": [
+      "finger"
+    ],
     "cliente": "Mauro",
     "con_barra": true,
     "conversationId": "6b1abe69096c2f049d3d8be1",
@@ -49,6 +42,7 @@
     },
     "sin_alcohol": 0,
     "sin_barra": false,
+    "sin_barra_teen": true,
     "tipo": "cumple_15"
   }
 }
