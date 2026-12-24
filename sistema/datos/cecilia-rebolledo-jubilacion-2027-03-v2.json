@@ -105,5 +105,6 @@
     "Saldo 65%: 20 días antes del evento.",
     "Cancelaciones no reintegran la seña.",
     "Valores expresados a valor del día de la fecha de emisión de este presupuesto. Se actualizarán según inflación oficial (INDEC) entre la emisión y la fecha del evento."
-  ]
+  ],
+  "sin_adolescentes": true
 }

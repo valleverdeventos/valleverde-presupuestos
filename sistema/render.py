@@ -144,6 +144,22 @@ def aplicar_barra_propia(html, tragos):
         "para adolescentes.", "Incluida en el servicio base.")
 
 
+def aplicar_sin_adolescentes(html):
+    """Saca toda mención a adolescentes de la página de tragos.
+
+    Se activa con "sin_adolescentes": true en el JSON, para eventos de adultos
+    que cotizan la barra sin alcohol (Cecilia Rebolledo, 23/12/2026).
+    """
+    for viejo, nuevo in (
+        ("Incluida en el servicio base, con opción adicional de barra sin alcohol "
+         "para adolescentes.", "Incluida en el servicio base, con alcohol o sin alcohol."),
+        ("Barra para adultos", "Barra de tragos"),
+        ("Barra para adolescentes", "Barra de tragos"),
+    ):
+        html = html.replace(viejo, nuevo)
+    return html
+
+
 def aplicar_solo_salon(html):
     """Alquiler del salon como servicio unico: sin paginas de lo que no se contrata.
 
@@ -346,6 +362,8 @@ def render(slug):
         html = aplicar_formato_recibida(html, bool(d.get("recibida_con_barra")))
     if d.get("barra_tragos"):
         html = aplicar_barra_propia(html, d["barra_tragos"])
+    if d.get("sin_adolescentes"):
+        html = aplicar_sin_adolescentes(html)
     if d.get("solo_salon"):
         html = aplicar_solo_salon(html)
 
