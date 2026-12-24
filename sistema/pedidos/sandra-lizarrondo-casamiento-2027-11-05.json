@@ -1,0 +1,36 @@
+{
+  "slug": "sandra-lizarrondo-casamiento-2027-11-05",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/sandra-lizarrondo-casamiento-2027-11-05/",
+  "conversationId": "6b2c7fcb34d50a8dd597581c",
+  "mensaje_cliente": "Hola Sandra! Acá va la propuesta para tu evento del 05/11, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/sandra-lizarrondo-casamiento-2027-11-05/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      4371430
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      6885550
+    ],
+    [
+      "Opción B — Finger Food",
+      7363300
+    ]
+  ],
+  "avisos": [],
+  "pedido": {
+    "bebida_mesa": false,
+    "catering": "si",
+    "catering_elegido": [],
+    "cliente": "Sandra Lizarrondo",
+    "con_barra": true,
+    "conversationId": "6b2c7fcb34d50a8dd597581c",
+    "fecha": "2027-11-05",
+    "fechas_extra": [],
+    "invitados": 70,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "sin_barra_teen": false,
+    "tipo": "casamiento"
+  }
+}
