@@ -1,0 +1,30 @@
+{
+  "slug": "abigail-cumpleanos-15-2026-04-17",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/abigail-cumpleanos-15-2026-04-17/",
+  "conversationId": "6b304159b661693801958982",
+  "mensaje_cliente": "Hola Abigail! Acá va la propuesta para tu evento del 17/04, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/abigail-cumpleanos-15-2026-04-17/\n\nAhí tenés el detalle de servicios, valores y condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Total",
+      3855800
+    ]
+  ],
+  "avisos": [],
+  "pedido": {
+    "adolescentes": 35,
+    "adultos": 30,
+    "bebida_mesa": false,
+    "catering": "no",
+    "catering_elegido": [],
+    "cliente": "Abigail",
+    "con_barra": true,
+    "conversationId": "6b304159b661693801958982",
+    "fecha": "2026-04-17",
+    "fechas_extra": [],
+    "invitados": 65,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "sin_barra_teen": false,
+    "tipo": "cumple_15"
+  }
+}
