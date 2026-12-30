@@ -6,24 +6,24 @@
   "totales": [
     [
       "Opción Base — Salón + Barra",
-      2470500
+      2745000
     ],
     [
       "Opción A — Degustación de Pizzas",
-      4100985
+      4375485
     ],
     [
       "Opción B — Finger Food",
-      4547700
+      4822200
     ]
   ],
   "avisos": [
     "El cliente no dijo si quiere catering: van las opciones A y B.",
-    "Barra de tragos (con alcohol): precio a mano $22.500 (tabla $27.169).",
+    "Barra de tragos (con alcohol): precio a mano $25.000 (tabla $27.169).",
     "Finger Food: precio a mano $29.669 (tabla $29.669).",
     "Degustación de Pizzas: precio a mano $19.742 (tabla $19.742).",
     "Mesa de Postres: precio a mano $16.491 (tabla $16.491).",
-    "Salón (incluye personal completo, DJ y música de ambiente): precio a mano $32.400 (tabla $40.320)."
+    "Salón (incluye personal completo, DJ y música de ambiente): precio a mano $36.000 (tabla $40.320)."
   ],
   "pedido": {
     "bebida_mesa": false,
@@ -35,11 +35,11 @@
     "fechas_extra": [],
     "invitados": 45,
     "precios": {
-      "barra": 22500,
+      "barra": 25000,
       "finger": 29669,
       "pizza": 19742,
       "postres": 16491,
-      "salon": 32400
+      "salon": 36000
     },
     "sin_alcohol": 0,
     "sin_barra": false,

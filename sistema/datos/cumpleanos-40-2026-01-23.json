@@ -7,12 +7,12 @@
   "servicios": [
     {
       "nombre": "Salón (incluye personal completo, DJ y música de ambiente)",
-      "precio": 32400,
+      "precio": 36000,
       "cantidad": 45
     },
     {
       "nombre": "Barra de tragos (con alcohol)",
-      "precio": 22500,
+      "precio": 25000,
       "cantidad": 45
     },
     {
