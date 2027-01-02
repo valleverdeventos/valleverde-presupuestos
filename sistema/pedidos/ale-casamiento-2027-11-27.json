@@ -1,0 +1,38 @@
+{
+  "slug": "ale-casamiento-2027-11-27",
+  "url": "https://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/ale-casamiento-2027-11-27/",
+  "conversationId": "6b38ca01982de5c84aa9245a",
+  "mensaje_cliente": "Hola Ale! Acá va la propuesta para tu evento del 27/11, armada con lo que nos comentaste.\n\nhttps://valleverdeventos.github.io/valleverde-presupuestos/presupuestos/ale-casamiento-2027-11-27/\n\nAhí tenés las opciones de catering con sus valores y las condiciones. La fecha se reserva con la seña.\n\nCualquier consulta o ajuste que necesiten, escribinos.\n\nGracias y saludos,\nGian",
+  "totales": [
+    [
+      "Opción Base — Salón + Barra",
+      4895120
+    ],
+    [
+      "Opción A — Degustación de Pizzas",
+      7768400
+    ],
+    [
+      "Opción B — Finger Food",
+      8314400
+    ]
+  ],
+  "avisos": [
+    "El cliente no dijo si quiere catering: van las opciones A y B."
+  ],
+  "pedido": {
+    "bebida_mesa": false,
+    "catering": "no_dice",
+    "catering_elegido": [],
+    "cliente": "Ale",
+    "con_barra": true,
+    "conversationId": "6b38ca01982de5c84aa9245a",
+    "fecha": "2027-11-27",
+    "fechas_extra": [],
+    "invitados": 80,
+    "sin_alcohol": 0,
+    "sin_barra": false,
+    "sin_barra_teen": false,
+    "tipo": "casamiento"
+  }
+}
